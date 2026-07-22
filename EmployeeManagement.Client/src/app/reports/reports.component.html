@@ -1,0 +1,196 @@
+<div class="page">
+
+  <!-- ========================= -->
+  <!-- PAGE HEADER -->
+  <!-- ========================= -->
+
+  <div class="page-header">
+
+    <div>
+
+      <h1>Reports</h1>
+
+      <p>
+        Analyze workforce data and generate company reports.
+      </p>
+
+    </div>
+
+    <div class="actions">
+
+      <button
+        class="export-btn"
+        (click)="exportPDF()">
+
+        📄 Export PDF
+
+      </button>
+
+      <button
+        class="export-btn"
+        (click)="exportExcel()">
+
+        📊 Export Excel
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- ========================= -->
+  <!-- REPORT SUMMARY -->
+  <!-- ========================= -->
+
+  <div class="stats">
+
+    <div class="stat-card">
+
+      <span>Total Reports</span>
+
+      <h2>{{ totalReports }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span>Employees</span>
+
+      <h2>{{ totalEmployees }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span>Departments</span>
+
+      <h2>{{ totalDepartments }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span>Positions</span>
+
+      <h2>{{ totalPositions }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span>Total Payroll</span>
+
+      <h2>${{ totalPayroll | number }}</h2>
+
+    </div>
+
+    <div class="stat-card">
+
+      <span>Average Salary</span>
+
+      <h2>${{ averageSalary | number:'1.0-0' }}</h2>
+
+    </div>
+
+  </div>
+
+  <!-- ========================= -->
+  <!-- AVAILABLE REPORTS -->
+  <!-- ========================= -->
+
+  <div class="table-card">
+
+    <h2>Available Reports</h2>
+
+    <table>
+
+      <thead>
+
+        <tr>
+
+          <th>Report</th>
+          <th>Category</th>
+          <th>Last Generated</th>
+          <th>Status</th>
+          <th>Action</th>
+
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+        <tr *ngFor="let report of reports">
+
+          <td>{{ report.name }}</td>
+
+          <td>{{ report.category }}</td>
+
+          <td>{{ report.lastGenerated }}</td>
+
+          <td>
+
+            <span
+              class="status"
+              [ngClass]="{
+                'ready': report.status === 'Ready',
+                'processing': report.status === 'Processing'
+              }">
+
+              {{ report.status }}
+
+            </span>
+
+          </td>
+
+          <td>
+
+            <button
+              class="download-btn"
+              (click)="downloadReport(report)">
+
+              Download
+
+            </button>
+
+          </td>
+
+        </tr>
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+  <!-- ========================= -->
+  <!-- PAYROLL DETAILS -->
+  <!-- ========================= -->
+
+  <div class="table-card">
+
+    <h2>Payroll Details</h2>
+
+    <div class="stats">
+
+      <div class="stat-card">
+
+        <span>Highest Salary</span>
+
+        <h2>${{ highestSalary | number }}</h2>
+
+      </div>
+
+      <div class="stat-card">
+
+        <span>Lowest Salary</span>
+
+        <h2>${{ lowestSalary | number }}</h2>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

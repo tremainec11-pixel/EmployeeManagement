@@ -1,0 +1,530 @@
+<div class="dashboard">
+
+  <!-- =====================================================
+       1. DASHBOARD HEADER
+  ====================================================== -->
+
+  <section class="dashboard-header">
+
+
+<div class="header-left">
+
+  <h1>Dashboard</h1>
+
+  <p>
+    Welcome back,
+    <strong>Tremaine Charles</strong> 👋
+  </p>
+
+  <span>
+    Employee Management System Overview
+  </span>
+
+</div>
+
+
+<div class="header-right">
+
+  <!-- SEARCH -->
+
+  <div class="search-box">
+
+    <span class="search-icon">🔍</span>
+
+    <input
+      type="text"
+      placeholder="Search employees..."
+      [(ngModel)]="searchTerm"
+      (input)="searchEmployees()"
+    />
+
+  </div>
+
+
+  <!-- SEARCH RESULTS -->
+
+  <div
+    class="search-results"
+    *ngIf="searchTerm.trim().length > 0"
+  >
+
+    <div
+      class="search-result-item"
+      *ngFor="let employee of filteredEmployees"
+      (click)="openEmployee(employee)"
+    >
+
+      <div class="search-avatar">
+
+        {{ employee.firstName.charAt(0) }}
+        {{ employee.lastName.charAt(0) }}
+
+      </div>
+
+
+      <div class="search-result-info">
+
+        <strong>
+
+          {{ employee.firstName }}
+          {{ employee.lastName }}
+
+        </strong>
+
+        <small>
+
+          {{ employee.department }}
+
+          <span *ngIf="employee.position">
+
+            • {{ employee.position }}
+
+          </span>
+
+        </small>
+
+        <small>
+
+          {{ employee.email }}
+
+        </small>
+
+      </div>
+
+    </div>
+
+
+    <!-- NO RESULTS -->
+
+    <div
+      class="search-empty"
+      *ngIf="filteredEmployees.length === 0"
+    >
+
+      🔍 No employees found.
+
+    </div>
+
+  </div>
+
+
+  <!-- ADD EMPLOYEE -->
+
+  <button
+    class="action-btn"
+    type="button"
+    (click)="addEmployee()"
+  >
+
+    <span class="plus-icon">+</span>
+
+    <span>Add Employee</span>
+
+  </button>
+
+</div>
+
+  </section>
+
+  <!-- =====================================================
+       2. ANALYTICS HEADER
+  ====================================================== -->
+
+  <section class="dashboard-section">
+
+
+<app-analytics-header></app-analytics-header>
+
+
+  </section>
+
+  <!-- =====================================================
+       3. QUICK ACTIONS
+  ====================================================== -->
+
+  <section class="dashboard-section">
+
+
+<app-quick-actions></app-quick-actions>
+
+
+  </section>
+
+  <!-- =====================================================
+       4. STATISTICS
+  ====================================================== -->
+
+  <section class="stats-grid">
+
+
+<div
+  class="stat-card"
+  *ngFor="let stat of stats"
+>
+
+  <div class="card-header">
+
+    <div
+      class="stat-icon"
+      [ngClass]="stat.color"
+    >
+
+      {{ stat.icon }}
+
+    </div>
+
+
+    <span class="trend">
+
+      {{ stat.trend }}
+
+    </span>
+
+  </div>
+
+
+  <h2>
+
+    {{ stat.value }}
+
+  </h2>
+
+
+  <p class="stat-title">
+
+    {{ stat.title }}
+
+  </p>
+
+
+  <p class="stat-subtitle">
+
+    Compared to last month
+
+  </p>
+
+
+  <div class="progress">
+
+    <div
+      class="progress-bar"
+      [style.width.%]="stat.progress"
+    ></div>
+
+  </div>
+
+
+  <small>
+
+    Updated today
+
+  </small>
+
+</div>
+
+
+  </section>
+
+  <!-- =====================================================
+       5. RECENT EMPLOYEES
+  ====================================================== -->
+
+  <section class="dashboard-section">
+
+
+<div class="panel">
+
+  <div class="panel-header">
+
+    <h2>
+
+      👥 Recent Employees
+
+    </h2>
+
+
+    <button
+      type="button"
+      (click)="viewAllEmployees()"
+    >
+
+      View All
+
+    </button>
+
+  </div>
+
+
+  <div class="employee-list">
+
+    <!-- EMPLOYEES -->
+
+    <div
+      class="employee-item"
+      *ngFor="let employee of recentEmployees"
+    >
+
+      <div class="avatar">
+
+        {{ employee.firstName.charAt(0) }}
+        {{ employee.lastName.charAt(0) }}
+
+      </div>
+
+
+      <div class="employee-info">
+
+        <h3>
+
+          {{ employee.firstName }}
+          {{ employee.lastName }}
+
+        </h3>
+
+
+        <p>
+
+          {{ employee.department }}
+
+        </p>
+
+      </div>
+
+
+      <span class="active">
+
+        Active
+
+      </span>
+
+    </div>
+
+
+    <!-- EMPTY STATE -->
+
+    <div
+      class="empty-state"
+      *ngIf="recentEmployees.length === 0"
+    >
+
+      <span>👥</span>
+
+      <p>
+
+        No employees found.
+
+      </p>
+
+    </div>
+
+  </div>
+
+</div>
+
+  </section>
+
+  <!-- =====================================================
+       6. DEPARTMENTS
+  ====================================================== -->
+
+  <section class="dashboard-section">
+
+<div class="panel">
+
+  <div class="panel-header">
+
+    <h2>
+
+      📊 Departments
+
+    </h2>
+
+  </div>
+
+
+  <div
+    class="department"
+    *ngFor="let department of departments"
+  >
+
+    <div class="department-title">
+
+      <span>
+
+        {{ department.name }}
+
+      </span>
+
+
+      <strong>
+
+        {{ getDepartmentPercentage(department) }}%
+
+      </strong>
+
+    </div>
+
+
+    <div class="bar">
+
+      <div
+        class="fill"
+        [style.width.%]="getDepartmentPercentage(department)"
+      ></div>
+
+    </div>
+
+
+    <small>
+
+      {{ getDepartmentEmployeeCount(department) }}
+
+      employee(s)
+
+    </small>
+
+  </div>
+
+
+  <!-- EMPTY STATE -->
+
+  <div
+    class="empty-state"
+    *ngIf="departments.length === 0"
+  >
+
+    <span>🏢</span>
+
+    <p>
+
+      No departments found.
+
+    </p>
+
+  </div>
+
+</div>
+
+  </section>
+
+  <!-- =====================================================
+       7. EMPLOYEE GROWTH
+  ====================================================== -->
+
+  <section class="dashboard-section">
+
+<div class="panel">
+
+  <div class="panel-header">
+
+    <h2>
+
+      📈 Employee Growth
+
+    </h2>
+
+
+    <button type="button">
+
+      Monthly
+
+    </button>
+
+  </div>
+
+
+  <app-bar-chart></app-bar-chart>
+
+</div>
+
+  </section>
+
+  <!-- =====================================================
+       8. RECENT ACTIVITY
+  ====================================================== -->
+
+  <section class="dashboard-section">
+
+<div class="panel">
+
+  <div class="panel-header">
+
+    <h2>
+
+      📋 Recent Activity
+
+    </h2>
+
+
+    <button type="button">
+
+      View History
+
+    </button>
+
+  </div>
+
+
+  <!-- ACTIVITIES -->
+
+  <div
+    class="activity-item"
+    *ngFor="let activity of activities"
+  >
+
+    <div class="activity-icon success">
+
+      ✓
+
+    </div>
+
+
+    <div class="activity-info">
+
+      <h3>
+
+        {{ activity.title }}
+
+      </h3>
+
+
+      <p>
+
+        {{ activity.description }}
+
+      </p>
+
+    </div>
+
+
+    <span>
+
+      {{ getActivityDate(activity) }}
+
+    </span>
+
+  </div>
+
+
+  <!-- EMPTY STATE -->
+
+  <div
+    class="empty-state"
+    *ngIf="activities.length === 0"
+  >
+
+    <span>📋</span>
+
+    <p>
+
+      No recent activity found.
+
+    </p>
+
+  </div>
+
+</div>
+
+  </section>
+
+</div>

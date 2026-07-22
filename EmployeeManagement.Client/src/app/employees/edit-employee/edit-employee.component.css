@@ -1,0 +1,147 @@
+.page {
+  padding: 30px;
+}
+
+
+/* Header */
+
+.page-header {
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.page-header p {
+  margin-top: 8px;
+  color: #6b7280;
+  font-size: 15px;
+}
+
+
+/* Form Card */
+
+.form-card {
+  background: white;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+  max-width: 750px;
+}
+
+
+/* Inputs */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
+}
+
+
+.form-group label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 8px;
+}
+
+
+.form-group input,
+.form-group select {
+
+  padding: 12px 14px;
+
+  border: 1px solid #d1d5db;
+
+  border-radius: 10px;
+
+  font-size: 15px;
+
+  outline: none;
+
+  transition: .2s;
+
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+
+  border-color: #2563eb;
+
+  box-shadow: 0 0 0 3px rgba(37,99,235,.15);
+
+}
+
+
+/* Buttons */
+
+.form-actions {
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  gap: 15px;
+
+  margin-top: 30px;
+
+}
+
+
+button {
+
+  padding: 12px 22px;
+
+  border-radius: 10px;
+
+  border: none;
+
+  cursor: pointer;
+
+  font-size: 15px;
+
+  font-weight: 600;
+
+}
+
+
+/* Cancel */
+
+.cancel-btn {
+
+  background: #e5e7eb;
+
+  color: #374151;
+
+}
+
+
+.cancel-btn:hover {
+
+  background: #d1d5db;
+
+}
+
+
+/* Update */
+
+.save-btn {
+
+  background: #2563eb;
+
+  color: white;
+
+}
+
+
+.save-btn:hover {
+
+  background: #1d4ed8;
+
+}

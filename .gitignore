@@ -1,0 +1,42 @@
+# Visual Studio
+
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET build files
+
+**/bin/
+**/obj/
+
+# Angular / Node
+
+**/node_modules/
+**/.angular/
+**/dist/
+
+# Logs
+
+*.log
+npm-debug.log*
+
+# Environment and secrets
+
+.env
+.env.*
+
+# OS files
+
+.DS_Store
+Thumbs.db
+
+# Test coverage
+
+**/coverage/
+
+# Temporary files
+
+*.tmp
+*.temp

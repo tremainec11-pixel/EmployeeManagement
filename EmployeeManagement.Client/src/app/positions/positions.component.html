@@ -1,0 +1,269 @@
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+
+    <div>
+      <h1>Positions</h1>
+      <p>Manage company positions.</p>
+    </div>
+
+
+    <button
+  class="add-btn"
+  type="button"
+  (click)="addPosition()"
+  style="
+    background:#2563eb;
+    color:white;
+    border:none;
+    padding:14px 24px;
+    border-radius:12px;
+    font-weight:600;
+    cursor:pointer;">
+
+    + Add Position
+
+</button>
+
+  </div>
+
+
+
+  <!-- STATS -->
+  <div class="stats-grid">
+
+
+    <div class="stat-card">
+
+      <h3>Total Positions</h3>
+
+      <h2>
+        {{ positions.length }}
+      </h2>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+      <h3>Average Salary</h3>
+
+      <h2>
+        ${{ averageSalary | number:'1.0-0' }}
+      </h2>
+
+    </div>
+
+
+
+    <div class="stat-card">
+
+      <h3>Highest Salary</h3>
+
+      <h2>
+        ${{ highestSalary | number:'1.0-0' }}
+      </h2>
+
+    </div>
+
+
+  </div>
+
+
+
+
+  <!-- TABLE -->
+  <div class="table-card">
+
+
+    <table>
+
+
+      <thead>
+
+        <tr>
+
+          <th>Position</th>
+
+          <th>Description</th>
+
+          <th>Salary</th>
+
+          <th>Actions</th>
+
+        </tr>
+
+
+      </thead>
+
+
+
+
+      <tbody>
+
+
+        <tr *ngFor="let position of positions">
+
+
+          <td>
+
+
+            <div class="employee-info">
+
+
+              <div class="avatar">
+
+                {{ position.title.charAt(0) }}
+
+              </div>
+
+
+              <strong>
+
+                {{ position.title }}
+
+              </strong>
+
+
+            </div>
+
+
+          </td>
+
+
+
+
+          <td>
+
+            {{ position.description }}
+
+          </td>
+
+
+
+
+          <td>
+
+            ${{ position.salary | number:'1.0-0' }}
+
+          </td>
+
+
+
+
+          <td>
+
+
+            <button
+
+              class="btn-edit"
+
+              (click)="editPosition(position.id!)">
+
+              Edit
+
+            </button>
+
+
+
+
+            <button
+             class="btn-delete"
+             (click)="deletePosition(position.id!)">
+
+             Delete
+
+            </button>
+
+
+
+          </td>
+
+
+
+        </tr>
+
+
+
+      </tbody>
+
+
+
+    </table>
+
+
+
+
+
+    <!-- Empty State -->
+    <div
+
+      class="empty-state"
+
+      *ngIf="positions.length === 0">
+
+
+
+      <h3>
+        No positions found
+      </h3>
+
+
+
+      <p>
+
+        Click "Add Position" to create your first position.
+
+      </p>
+
+
+
+    </div>
+
+
+
+
+  </div>
+
+
+
+
+
+  <!-- DELETE MODAL -->
+<div
+  class="modal-overlay"
+  *ngIf="showDeleteModal">
+
+  <div class="modal-box">
+
+    <h2>Delete Position</h2>
+
+    <p>
+      Are you sure you want to delete this position?
+    </p>
+
+    <div class="modal-actions">
+
+      <button
+        class="btn-cancel"
+        (click)="cancelDelete()">
+
+        Cancel
+
+      </button>
+
+      <button
+        class="btn-delete"
+        (click)="confirmDelete()">
+
+        Delete
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

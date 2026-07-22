@@ -1,0 +1,117 @@
+<div class="page">
+
+  <div class="page-header">
+
+    <div>
+
+      <h1>{{ pageTitle }}</h1>
+
+      <p>
+        {{
+          isEditMode
+          ? 'Update department information.'
+          : 'Create a new company department.'
+        }}
+      </p>
+
+    </div>
+
+  </div>
+
+  <div class="form-card">
+
+    <div class="form-grid">
+
+      <!-- Department -->
+      <div class="form-group">
+
+        <label>
+          Department
+        </label>
+
+        <input
+          type="text"
+          [(ngModel)]="department.name"
+          name="name"
+          placeholder="Information Technology"
+        />
+
+      </div>
+
+      <!-- Employees -->
+      <div class="form-group">
+
+        <label>
+          Employees
+        </label>
+
+        <input
+          type="number"
+          [(ngModel)]="department.employees"
+          name="employees"
+          placeholder="0"
+        />
+
+      </div>
+
+      <!-- Description -->
+      <div class="form-group full-width">
+
+        <label>
+          Description
+        </label>
+
+        <textarea
+          rows="5"
+          [(ngModel)]="department.description"
+          name="description"
+          placeholder="Department description">
+        </textarea>
+
+      </div>
+
+      <!-- Status -->
+      <div class="form-group">
+
+        <label>
+          Status
+        </label>
+
+        <select
+          [(ngModel)]="department.status"
+          name="status">
+
+          <option value="Active">Active</option>
+          <option value="Inactive">Inactive</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+    <div class="buttons">
+
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="cancel()">
+
+        Cancel
+
+      </button>
+
+      <button
+        type="button"
+        class="save-btn"
+        (click)="saveDepartment()">
+
+        {{ buttonText }}
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

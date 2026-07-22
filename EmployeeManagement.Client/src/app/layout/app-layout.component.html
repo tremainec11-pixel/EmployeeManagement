@@ -1,0 +1,189 @@
+<div class="app-shell">
+
+  <!-- ========================= -->
+  <!-- SIDEBAR -->
+  <!-- ========================= -->
+
+  <aside class="sidebar">
+
+    <!-- LOGO -->
+
+    <div class="brand">
+
+      <div class="brand-logo">
+        👥
+      </div>
+
+      <div>
+
+        <h2>Employee</h2>
+
+        <span>Management System</span>
+
+      </div>
+
+    </div>
+
+    <!-- MENU -->
+
+    <a
+      class="menu-item"
+      (click)="goToDashboard()">
+
+      <div class="menu-icon">🏠</div>
+
+      <span>Dashboard</span>
+
+    </a>
+
+    <a
+      class="menu-item"
+      routerLink="/employees"
+      routerLinkActive="active">
+
+      <div class="menu-icon">👥</div>
+
+      <span>Employees</span>
+
+    </a>
+
+    <a
+      class="menu-item"
+      routerLink="/positions"
+      routerLinkActive="active">
+
+      <div class="menu-icon">💼</div>
+
+      <span>Positions</span>
+
+    </a>
+
+    <a
+      class="menu-item"
+      routerLink="/departments"
+      routerLinkActive="active">
+
+      <div class="menu-icon">🏢</div>
+
+      <span>Departments</span>
+
+    </a>
+
+    <a
+      class="menu-item"
+      routerLink="/reports"
+      routerLinkActive="active">
+
+      <div class="menu-icon">📊</div>
+
+      <span>Reports</span>
+
+    </a>
+
+    <a
+      class="menu-item"
+      (click)="goToSettings()">
+
+      <div class="menu-icon">⚙️</div>
+
+      <span>Settings</span>
+
+    </a>
+
+    <!-- USER -->
+
+    <div class="sidebar-footer">
+
+      <div class="user-box">
+
+        <div class="avatar">
+          TC
+        </div>
+
+        <div>
+
+          <p class="name">
+            Tremaine Charles
+          </p>
+
+          <span class="role">
+            Administrator
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </aside>
+
+  <!-- ========================= -->
+  <!-- MAIN CONTENT -->
+  <!-- ========================= -->
+
+  <div class="main">
+
+    <!-- TOP BAR -->
+
+    <header class="topbar">
+
+      <div class="topbar-left">
+
+        <h2>
+          Employee Management System
+        </h2>
+
+      </div>
+
+      <div class="topbar-right">
+
+        <button class="icon-btn">
+          🔔
+        </button>
+
+        <button class="icon-btn">
+          💬
+        </button>
+
+        <button class="icon-btn">
+          ⚙️
+        </button>
+
+        <div class="profile-mini">
+
+          <div class="mini-avatar">
+            TC
+          </div>
+
+          <div>
+
+            <strong>
+              Tremaine Charles
+            </strong>
+
+            <br>
+
+            <small>
+              Administrator
+            </small>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <!-- PAGE CONTENT -->
+
+    <main class="content">
+
+      <router-outlet></router-outlet>
+
+    </main>
+
+  </div>
+
+</div>

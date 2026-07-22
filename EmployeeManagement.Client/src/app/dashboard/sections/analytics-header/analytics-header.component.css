@@ -1,0 +1,57 @@
+.analytics-header {
+
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+
+  background:white;
+
+  padding:25px;
+
+  border-radius:18px;
+
+  margin-bottom:25px;
+
+  box-shadow:0 8px 25px rgba(0,0,0,.06);
+
+}
+
+
+.header-content h1 {
+
+  margin:0;
+
+  font-size:30px;
+
+  color:#1e293b;
+
+}
+
+
+.header-content p {
+
+  margin-top:8px;
+
+  color:#64748b;
+
+}
+
+
+
+.add-btn {
+
+  background:#2563eb;
+
+  color:white;
+
+  border:none;
+
+  padding:12px 22px;
+
+  border-radius:10px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+}

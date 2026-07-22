@@ -1,0 +1,9 @@
+.main {
+  margin-left: 260px;
+  background: #f1f5f9;
+  min-height: 100vh;
+}
+
+.content {
+  padding: 20px;
+}

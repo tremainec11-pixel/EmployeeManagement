@@ -1,0 +1,113 @@
+<div class="page">
+
+  <div class="page-header">
+
+    <div>
+      <h1>Edit Employee</h1>
+      <p>Update employee information.</p>
+    </div>
+
+  </div>
+
+  <div class="form-card">
+
+    <div class="form-group">
+      <label>First Name</label>
+      <input
+        type="text"
+        placeholder="Enter first name"
+        [(ngModel)]="employee.firstName">
+    </div>
+
+    <div class="form-group">
+      <label>Last Name</label>
+      <input
+        type="text"
+        placeholder="Enter last name"
+        [(ngModel)]="employee.lastName">
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input
+        type="email"
+        placeholder="Enter email"
+        [(ngModel)]="employee.email">
+    </div>
+
+    <div class="form-group">
+
+      <label>Department</label>
+
+      <select [(ngModel)]="employee.department">
+
+        <option
+          *ngFor="let department of departments"
+          [value]="department.name">
+
+          {{ department.name }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="form-group">
+
+      <label>Position</label>
+
+      <select [(ngModel)]="employee.position">
+
+        <option
+          *ngFor="let position of positions"
+          [value]="position.title">
+
+          {{ position.title }}
+
+        </option>
+
+      </select>
+
+    </div>
+
+    <div class="form-group">
+      <label>Salary</label>
+      <input
+        type="number"
+        placeholder="Enter salary"
+        [(ngModel)]="employee.salary">
+    </div>
+    <div class="form-group">
+  <label>Hire Date</label>
+  <input
+    type="date"
+    [(ngModel)]="employee.hireDate"
+    name="hireDate">
+</div>
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="cancel-btn"
+        (click)="goBack()">
+
+        Cancel
+
+      </button>
+
+      <button
+        type="button"
+        class="save-btn"
+        (click)="updateEmployee()">
+
+        Update Employee
+
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

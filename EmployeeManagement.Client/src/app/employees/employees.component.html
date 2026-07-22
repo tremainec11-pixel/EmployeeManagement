@@ -1,0 +1,124 @@
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="page-header">
+
+    <div>
+      <h1>Employees</h1>
+      <p>Manage your organization's employees.</p>
+    </div>
+
+    <button
+      class="add-btn"
+      type="button"
+      (click)="goToAddEmployee()">
+
+      + Add Employee
+
+    </button>
+
+  </div>
+
+  <!-- STATS -->
+  <div class="stats">
+
+    <div class="stat-card">
+      <span>Total Employees</span>
+      <h2>{{ employees.length }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Active Employees</span>
+      <h2>{{ activeEmployees }}</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>Departments</span>
+      <h2>3</h2>
+    </div>
+
+    <div class="stat-card">
+      <span>New This Month</span>
+      <h2>1</h2>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+
+    <div class="table-header">
+      <h2>Employee Directory</h2>
+    </div>
+
+    <table>
+
+      <thead>
+
+        <tr>
+          <th>Employee</th>
+          <th>Department</th>
+          <th>Position</th>
+          <th>Email</th>
+          <th>Salary</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+
+      </thead>
+
+      <tbody>
+
+  <tr *ngFor="let employee of employees">
+
+  <td>
+    <div class="employee-info">
+
+      <div class="avatar">
+        {{ employee.firstName.charAt(0) }}
+      </div>
+
+      <div>
+        <strong>{{ employee.firstName }} {{ employee.lastName }}</strong>
+      </div>
+
+    </div>
+  </td>
+
+  <td>{{ employee.department }}</td>
+
+  <td>{{ employee.position }}</td>
+
+  <td>{{ employee.email }}</td>
+
+<td>${{ employee.salary }}</td>
+
+<td>Active</td>
+
+  <td>
+
+    <button
+      type="button"
+      class="edit"
+      (click)="editEmployee(employee.id!)">
+      EDIT
+    </button>
+
+    <button
+      type="button"
+      class="delete"
+      (click)="deleteEmployee(employee.id!)">
+      Delete
+    </button>
+
+  </td>
+
+  </tr>
+
+</tbody>
+
+</table>
+
+  </div>
+
+</div>
