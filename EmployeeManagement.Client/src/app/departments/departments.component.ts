@@ -10,6 +10,11 @@ import {
 import { EmployeeService } from '../services/employee.service';
 import { Employee } from '../models/employee';
 
+import {
+  PositionService,
+  Position
+} from '../services/position.service';
+
 @Component({
   selector: 'app-departments',
   standalone: true,
@@ -27,6 +32,8 @@ export class DepartmentsComponent implements OnInit {
 
   employees: Employee[] = [];
 
+  positions: Position[] = [];
+
 
   // ======================================
   // STATISTICS
@@ -36,6 +43,8 @@ export class DepartmentsComponent implements OnInit {
 
   activeDepartments = 0;
 
+  totalPositions = 0;
+
 
   // ======================================
   // CONSTRUCTOR
@@ -44,6 +53,7 @@ export class DepartmentsComponent implements OnInit {
   constructor(
     private employeeService: EmployeeService,
     private departmentService: DepartmentService,
+    private positionService: PositionService,
     private router: Router
   ) {}
 
@@ -57,6 +67,8 @@ export class DepartmentsComponent implements OnInit {
     this.loadDepartments();
 
     this.loadEmployees();
+
+    this.loadPositions();
 
   }
 
@@ -78,20 +90,10 @@ export class DepartmentsComponent implements OnInit {
             data
           );
 
-          if (data.length > 0) {
-
-            console.log(
-              'PRIMER DEPARTMENT:',
-              data[0]
-            );
-
-          }
-
           this.departments = data;
 
-          // Total de departamentos
-          // Actualmente todos los departamentos
-          // recibidos se consideran activos
+          // Todos los departamentos recibidos
+          // se consideran activos actualmente
 
           this.activeDepartments = data.length;
 
@@ -140,6 +142,43 @@ export class DepartmentsComponent implements OnInit {
 
           console.error(
             'Error loading employees:',
+            error
+          );
+
+        }
+
+      });
+
+  }
+
+
+  // ======================================
+  // LOAD POSITIONS
+  // ======================================
+
+  loadPositions(): void {
+
+    this.positionService
+      .getPositions()
+      .subscribe({
+
+        next: (data: Position[]) => {
+
+          console.log(
+            'POSITIONS API DATA:',
+            data
+          );
+
+          this.positions = data;
+
+          this.totalPositions = data.length;
+
+        },
+
+        error: (error) => {
+
+          console.error(
+            'Error loading positions:',
             error
           );
 
@@ -233,6 +272,7 @@ export class DepartmentsComponent implements OnInit {
           );
 
           // Recargar departamentos
+
           this.loadDepartments();
 
         },
@@ -248,5 +288,6 @@ export class DepartmentsComponent implements OnInit {
 
       });
 
-      }
-      }
+  }
+
+}

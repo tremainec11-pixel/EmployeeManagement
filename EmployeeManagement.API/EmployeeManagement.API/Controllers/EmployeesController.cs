@@ -37,15 +37,21 @@ namespace EmployeeManagement.API.Controllers
 
         // POST: api/employees
         [HttpPost]
-        public async Task<ActionResult<Employee>> CreateEmployee(Employee employee)
-        {
-            employee.HireDate = DateTime.UtcNow;
+        [HttpPost]
+public async Task<ActionResult<Employee>> CreateEmployee([FromBody] Employee employee)
+{
+    if (!ModelState.IsValid)
+    {
+        return BadRequest(ModelState);
+    }
 
-            _context.Employees.Add(employee);
-            await _context.SaveChangesAsync();
+    employee.HireDate = DateTime.UtcNow;
 
-            return CreatedAtAction(nameof(GetEmployee), new { id = employee.Id }, employee);
-        }
+    _context.Employees.Add(employee);
+    await _context.SaveChangesAsync();
+
+    return CreatedAtAction(nameof(GetEmployee), new { id = employee.Id }, employee);
+}
 
         // PUT: api/employees/5
         [HttpPut("{id}")]
@@ -63,6 +69,7 @@ namespace EmployeeManagement.API.Controllers
             existingEmployee.Position = employee.Position;
             existingEmployee.Department = employee.Department;
             existingEmployee.Salary = employee.Salary;
+            existingEmployee.HireDate = employee.HireDate;
 
             await _context.SaveChangesAsync();
 

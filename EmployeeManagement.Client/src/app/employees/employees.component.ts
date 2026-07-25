@@ -25,39 +25,174 @@ export class EmployeesComponent implements OnInit {
     this.loadEmployees();
   }
 
+  // ======================================
+  // LOAD EMPLOYEES
+  // ======================================
+
   loadEmployees(): void {
+
     this.employeeService.getEmployees().subscribe({
+
       next: (data: Employee[]) => {
 
-  console.log("API DATA:", data);
+        console.log('API DATA:', data);
 
-  this.employees = data;
+        this.employees = data;
 
-},
+      },
+
       error: (err) => {
-  console.log(JSON.stringify(err.error, null, 2));
-}
+
+        console.error(
+          'Error loading employees:',
+          err
+        );
+
+      }
+
     });
+
   }
+
+
+  // ======================================
+  // ACTIVE EMPLOYEES
+  // ======================================
 
   get activeEmployees(): number {
+
     return this.employees.length;
+
   }
+
+
+  // ======================================
+  // TOTAL DEPARTMENTS
+  // ======================================
+
+  get totalDepartments(): number {
+
+    const departments = this.employees
+      .map(employee =>
+        employee.department?.trim()
+      )
+      .filter(
+        (department): department is string =>
+          !!department
+      );
+
+    return new Set(departments).size;
+
+  }
+
+
+  // ======================================
+  // NEW THIS MONTH
+  // ======================================
+
+  get newThisMonth(): number {
+
+    const now = new Date();
+
+    const currentMonth = now.getMonth();
+
+    const currentYear = now.getFullYear();
+
+    return this.employees.filter(employee => {
+
+      if (!employee.hireDate) {
+
+        return false;
+
+      }
+
+      const hireDate = new Date(
+        employee.hireDate
+      );
+
+      return (
+
+        hireDate.getMonth() === currentMonth &&
+
+        hireDate.getFullYear() === currentYear
+
+      );
+
+    }).length;
+
+  }
+
+
+  // ======================================
+  // ADD EMPLOYEE
+  // ======================================
 
   goToAddEmployee(): void {
-    this.router.navigate(['/employees/add']);
+
+    this.router.navigate([
+      '/employees/add'
+    ]);
+
   }
 
-  editEmployee(id: number): void {
-    this.router.navigate(['/employees/edit', id]);
+
+  // ======================================
+  // EDIT EMPLOYEE
+  // ======================================
+
+  editEmployee(
+    id: number
+  ): void {
+
+    this.router.navigate([
+      '/employees/edit',
+      id
+    ]);
+
   }
 
-  deleteEmployee(id: number): void {
-    if (confirm('Are you sure you want to delete this employee?')) {
-      this.employeeService.deleteEmployee(id).subscribe({
-        next: () => this.loadEmployees(),
-        error: (err) => console.error('Error deleting employee:', err)
-      });
+
+  // ======================================
+  // DELETE EMPLOYEE
+  // ======================================
+
+  deleteEmployee(
+    id: number
+  ): void {
+
+    if (
+      confirm(
+        'Are you sure you want to delete this employee?'
+      )
+    ) {
+
+      this.employeeService
+        .deleteEmployee(id)
+        .subscribe({
+
+          next: () => {
+
+            console.log(
+              'Employee deleted successfully'
+            );
+
+            this.loadEmployees();
+
+          },
+
+          error: (err) => {
+
+            console.error(
+              'Error deleting employee:',
+              err
+            );
+
+          }
+
+        });
+
     }
+
   }
+
 }

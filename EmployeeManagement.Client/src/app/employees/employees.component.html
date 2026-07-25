@@ -34,12 +34,12 @@
 
     <div class="stat-card">
       <span>Departments</span>
-      <h2>3</h2>
+      <h2>{{ totalDepartments }}</h2>
     </div>
 
     <div class="stat-card">
       <span>New This Month</span>
-      <h2>1</h2>
+      <h2>{{ newThisMonth }}</h2>
     </div>
 
   </div>
@@ -57,12 +57,13 @@
 
         <tr>
           <th>Employee</th>
-          <th>Department</th>
-          <th>Position</th>
-          <th>Email</th>
-          <th>Salary</th>
-          <th>Status</th>
-          <th>Actions</th>
+  <th>Department</th>
+  <th>Position</th>
+  <th>Email</th>
+  <th>Salary</th>
+  <th>Hire Date</th>
+  <th>Status</th>
+  <th>Actions</th>
         </tr>
 
       </thead>
@@ -92,6 +93,10 @@
   <td>{{ employee.email }}</td>
 
 <td>${{ employee.salary }}</td>
+
+<td>
+  {{ employee.hireDate | date:'dd/MM/yyyy' }}
+</td>
 
 <td>Active</td>
 
